@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>For KHulan 🌙</title>
+
+<style>
+*{margin:0;padding:0;box-sizing:border-box;}
+
+body{
+    height:100vh;
+    overflow:hidden;
+    font-family:sans-serif;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    text-align:center;
+    color:white;
+    background:linear-gradient(to top,#0f2027,#203a43,#2c5364);
+}
+
+/* Stars */
+.star{
+    position:absolute;
+    width:2px;
+    height:2px;
+    background:white;
+    border-radius:50%;
+    animation:twinkle 2s infinite alternate;
+}
+
+@keyframes twinkle{
+    from{opacity:.2;}
+    to{opacity:1;}
+}
+
+/* Sakura */
+.sakura{
+    position:absolute;
+    top:-10px;
+    font-size:18px;
+    animation:fall linear forwards;
+}
+
+@keyframes fall{
+    to{
+        transform:translateY(110vh) rotate(360deg);
+        opacity:.7;
+    }
+}
+
+.container{
+    z-index:2;
+    padding:20px;
+}
+
+.name{
+    font-size:2.3rem;
+    font-weight:bold;
+    text-shadow:0 0 20px pink;
+    animation:glow 2s infinite alternate;
+}
+
+@keyframes glow{
+    from{text-shadow:0 0 10px pink;}
+    to{text-shadow:0 0 25px hotpink;}
+}
+
+h1{margin:15px 0;}
+
+button{
+    padding:12px 28px;
+    border:none;
+    border-radius:30px;
+    margin:8px;
+    font-size:1rem;
+    cursor:pointer;
+    background:white;
+    color:#ff4f81;
+}
+
+button:active{transform:scale(1.1);}
+
+/* Love Letter Modal */
+.modal{
+    position:fixed;
+    top:0;
+    left:0;
+    width:100%;
+    height:100%;
+    background:rgba(0,0,0,0.8);
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    visibility:hidden;
+    opacity:0;
+    transition:.4s;
+}
+
+.modal-content{
+    background:white;
+    color:#333;
+    padding:25px;
+    border-radius:15px;
+    width:85%;
+    max-width:400px;
+    text-align:left;
+    line-height:1.5;
+}
+
+.show{
+    visibility:visible;
+    opacity:1;
+}
+
+@media(max-width:600px){
+    .name{font-size:1.8rem;}
+    h1{font-size:1.4rem;}
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+    <div class="name">KHulan 🌙</div>
+    <h1>나의 발렌타인이 되어줄래?</h1>
+    <button onclick="openLetter()">💌 비밀 편지 보기</button>
+</div>
+
+<!-- Love Letter -->
+<div class="modal" id="letterModal">
+    <div class="modal-content">
+        <h3>KHulan에게 💖</h3>
+        <p>
+        너를 처음 본 순간부터  
+        내 하루가 달라졌어.  
+        오늘 이 밤하늘 아래에서  
+        진심을 전하고 싶어...  
+        사랑해 💕
+        </p>
+        <br>
+        <button onclick="closeLetter()">닫기</button>
+    </div>
+</div>
+
+<audio id="bgMusic" loop>
+<source src="https://cdn.pixabay.com/audio/2022/03/15/audio_5b1f5c1e6a.mp3" type="audio/mp3">
+</audio>
+
+<script>
+const music=document.getElementById("bgMusic");
+
+/* Music after first tap */
+document.addEventListener("click",()=>{
+    music.play().catch(()=>{});
+},{once:true});
+
+/* Stars */
+for(let i=0;i<120;i++){
+    const star=document.createElement("div");
+    star.className="star";
+    star.style.top=Math.random()*100+"vh";
+    star.style.left=Math.random()*100+"vw";
+    star.style.animationDuration=(1+Math.random()*2)+"s";
+    document.body.appendChild(star);
+}
+
+/* Sakura */
+function createSakura(){
+    const s=document.createElement("div");
+    s.className="sakura";
+    s.innerHTML="🌸";
+    s.style.left=Math.random()*100+"vw";
+    s.style.animationDuration=(5+Math.random()*5)+"s";
+    document.body.appendChild(s);
+    setTimeout(()=>s.remove(),10000);
+}
+setInterval(createSakura,500);
+
+/* Letter */
+function openLetter(){
+    document.getElementById("letterModal").classList.add("show");
+}
+
+function closeLetter(){
+    document.getElementById("letterModal").classList.remove("show");
+}
+</script>
+
+</body>
+</html>
